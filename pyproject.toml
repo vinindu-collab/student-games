@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgzero2web"
+version = "1.0.0"
+description = "Package Pygame Zero (pgzrun) games into browser-playable web builds ready for GitHub Pages."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["pygame", "pygame-zero", "pgzero", "pygbag", "wasm", "webassembly", "github-pages"]
+dependencies = ["pygbag>=0.9.2"]
+
+[project.scripts]
+pgzero2web = "pgzero2web.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/"
+
+[tool.setuptools.packages.find]
+where = ["src"]

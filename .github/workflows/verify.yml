@@ -1,0 +1,39 @@
+name: Verify & build games
+
+# Runs on every push / pull request. It verifies that every game under projects/
+# is valid and builds cleanly with pgzero2web, then uploads the built games as a
+# downloadable artifact. It does NOT deploy to GitHub Pages (not needed here).
+#
+# To host the games live later, see "Hosting the games live" in README.md.
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg (converts wav/mp3 game audio to browser-playable OGG)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install pgzero2web (and pygbag)
+        run: pip install -e .
+
+      - name: Verify & build every game
+        run: python .github/scripts/build_site.py
+
+      - name: Upload the built games (downloadable from this run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-site
+          path: _site

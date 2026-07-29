@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# pgzero2web build output (rebuilt locally / in CI — no need to commit)
+docs/
+_site/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# All game projects under projects/ are tracked — they are the source.
+# Build output (docs/, _site/) is git-ignored above; CI rebuilds it.
